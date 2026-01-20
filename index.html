@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast Pro | Weather Intelligence Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="https://img.icons8.com/color/96/000000/partly-cloudy-day.png">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Initializing SkyCast Pro...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-satellite-dish"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>SkyCast Pro</h1>
+                    <p>Intelligent Weather Forecasting</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="theme-toggle" id="themeToggle">
+                    <div class="toggle-slider">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                </div>
+                <button class="location-btn" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Search Widget -->
+                <div class="widget">
+                    <div class="widget-title">
+                        <i class="fas fa-search-location"></i>
+                        <h3>Search Location</h3>
+                    </div>
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Enter city name...">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <button class="location-btn" id="locationBtn">
+                        <i class="fas fa-location-arrow"></i> Use My Location
+                    </button>
+                </div>
+
+                <!-- Favorites Widget -->
+                <div class="widget">
+                    <div class="widget-title">
+                        <i class="fas fa-star"></i>
+                        <h3>Favorite Locations</h3>
+                    </div>
+                    <ul class="favorites-list" id="favoritesList">
+                        <!-- Favorites will be populated here -->
+                    </ul>
+                </div>
+
+                <!-- Settings Widget -->
+                <div class="widget">
+                    <div class="widget-title">
+                        <i class="fas fa-sliders-h"></i>
+                        <h3>Settings</h3>
+                    </div>
+                    <div class="settings-group">
+                        <div class="setting-item">
+                            <span>Temperature Units</span>
+                            <div class="unit-switch">
+                                <button class="unit-btn active" data-unit="metric">°C</button>
+                                <button class="unit-btn" data-unit="imperial">°F</button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <span>Wind Speed</span>
+                            <div class="unit-switch">
+                                <button class="unit-btn active" data-speed="m/s">m/s</button>
+                                <button class="unit-btn" data-speed="mph">mph</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Weather Display Area -->
+            <section class="weather-display-area">
+                <!-- Current Weather -->
+                <div class="current-weather-card" id="currentWeather">
+                    <div class="location-header">
+                        <div class="city-info">
+                            <h2 id="currentCity">Loading...</h2>
+                            <div class="country" id="currentCountry"></div>
+                        </div>
+                        <div class="date-time">
+                            <div class="current-date" id="currentDate"></div>
+                            <div class="current-time" id="currentTime"></div>
+                        </div>
+                    </div>
+
+                    <div class="weather-display">
+                        <div class="temperature-display">
+                            <div class="current-temp" id="currentTemp">--°</div>
+                            <div class="feels-like">Feels like <span id="feelsLike">--°</span></div>
+                        </div>
+                        <div class="weather-icon-container">
+                            <img class="weather-icon" id="weatherIcon" src="" alt="Weather icon">
+                        </div>
+                    </div>
+                    <div class="weather-description" id="weatherDescription">Loading...</div>
+
+                    <div class="weather-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Wind Speed</h4>
+                                <div class="stat-value" id="windSpeed">--</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Humidity</h4>
+                                <div class="stat-value" id="humidity">--%</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-compress-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Pressure</h4>
+                                <div class="stat-value" id="pressure">-- hPa</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Visibility</h4>
+                                <div class="stat-value" id="visibility">-- km</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forecast Section -->
+                <div class="forecast-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-calendar-alt"></i> 5-Day Forecast</h2>
+                        <div class="forecast-controls">
+                            <button class="forecast-btn active" data-type="daily">Daily</button>
+                            <button class="forecast-btn" data-type="hourly">Hourly</button>
+                        </div>
+                    </div>
+                    <div class="forecast-container" id="forecastContainer">
+                        <!-- Forecast cards will be populated here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by OpenWeatherMap API | Data updates every 10 minutes</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">API Documentation</a>
+                <a href="#" class="footer-link">Contact Support</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
